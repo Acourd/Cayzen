@@ -1,0 +1,41 @@
+/* Cayzen Libadwaita 1.6+ / GNOME 47-51 CSS Custom Properties
+   Automatically appended by install.sh on GTK >= 4.16 / GNOME >= 47 */
+:root {
+  --accent-bg-color: #83a598;
+  --accent-fg-color: rgba(0, 0, 0, 0.87);
+  --accent-color: #97bfb0;
+  --destructive-bg-color: #e06c75;
+  --destructive-fg-color: rgba(0, 0, 0, 0.87);
+  --destructive-color: #e8838b;
+  --success-bg-color: #66BB6A;
+  --success-fg-color: rgba(0, 0, 0, 0.87);
+  --success-color: #81c784;
+  --warning-bg-color: #FBC02D;
+  --warning-fg-color: rgba(0, 0, 0, 0.87);
+  --warning-color: #FBC02D;
+  --error-bg-color: #e06c75;
+  --error-fg-color: rgba(0, 0, 0, 0.87);
+  --error-color: #e8838b;
+  --window-bg-color: #181c24;
+  --window-fg-color: #FFFFFF;
+  --view-bg-color: #151921;
+  --view-fg-color: #FFFFFF;
+  --headerbar-bg-color: #13171f;
+  --headerbar-fg-color: #FFFFFF;
+  --headerbar-border-color: rgba(255, 255, 255, 0.1);
+  --headerbar-backdrop-color: #161a22;
+  --sidebar-bg-color: #13171f;
+  --sidebar-fg-color: #FFFFFF;
+  --sidebar-backdrop-color: #161a22;
+  --sidebar-border-color: rgba(255, 255, 255, 0.08);
+  --secondary-sidebar-bg-color: #151922;
+  --secondary-sidebar-fg-color: #FFFFFF;
+  --card-bg-color: #1f242f;
+  --card-fg-color: #FFFFFF;
+  --dialog-bg-color: #181c24;
+  --dialog-fg-color: #FFFFFF;
+  --popover-bg-color: #1c212b;
+  --popover-fg-color: #FFFFFF;
+  --thumbnail-bg-color: #1f242f;
+  --thumbnail-fg-color: #FFFFFF;
+}

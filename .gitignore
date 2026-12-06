@@ -1,0 +1,8 @@
+# Build temporaries
+*-temp.scss
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.bak

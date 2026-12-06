@@ -1,10 +1,11 @@
 [Desktop Entry]
 Type=X-GNOME-Metatheme
 Name=Cayzen
-Comment=index.theme
+Comment=Dark slate theme with sage teal accents for GNOME 46-51 and GTK 3/4
 Encoding=UTF-8
 
 [X-GNOME-Metatheme]
 GtkTheme=Cayzen
-IconTheme=Delta Icon
+MetacityTheme=Cayzen
+ShellTheme=Cayzen
 ButtonLayout=close,minimize,maximize:menu

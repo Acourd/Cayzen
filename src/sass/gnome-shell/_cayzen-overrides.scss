@@ -1,0 +1,331 @@
+/* ==========================================================================
+   Cayzen Identity Layer (Floating Top Bar + Active Accent + Light-Leak Shield)
+   ========================================================================== */
+
+/* CAYZEN_PANEL_START */
+#panel {
+  background-color: #13171f;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: bold;
+  font-size: 14px;
+  font-feature-settings: "tnum";
+  height: 40px;
+  border-radius: 7px;
+  margin: 5px 45px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition-duration: 250ms;
+}
+/* CAYZEN_PANEL_END */
+
+#panel .panel-button {
+  -natural-hpadding: 12px;
+  -minimum-hpadding: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: 7px;
+  text-shadow: none;
+  padding: 2px 6px;
+  margin: 4px;
+  transition-duration: 150ms;
+}
+
+#panel .panel-button:hover {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+#panel .panel-button:active,
+#panel .panel-button:active:hover,
+#panel .panel-button:overview,
+#panel .panel-button:overview:hover,
+#panel .panel-button:focus,
+#panel .panel-button:focus:hover,
+#panel .panel-button:checked,
+#panel .panel-button:checked:hover {
+  color: #13171f;
+  background-color: #83a598;
+  box-shadow: none;
+}
+
+#panel .panel-button:active StLabel,
+#panel .panel-button:active StIcon,
+#panel .panel-button:checked StLabel,
+#panel .panel-button:checked StIcon {
+  color: #13171f;
+}
+
+#panel .panel-button.clock-display .clock {
+  border-radius: 7px;
+  padding: 0 8px;
+  transition-duration: 150ms;
+}
+
+#panel .panel-button.clock-display .messages-indicator {
+  color: #83a598;
+}
+
+#panel .panel-button:hover.clock-display {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+#panel .panel-button:hover.clock-display .clock {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+#panel .panel-button:active.clock-display,
+#panel .panel-button:overview.clock-display,
+#panel .panel-button:focus.clock-display,
+#panel .panel-button:checked.clock-display {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+#panel .panel-button:active.clock-display .clock,
+#panel .panel-button:overview.clock-display .clock,
+#panel .panel-button:focus.clock-display .clock,
+#panel .panel-button:checked.clock-display .clock {
+  background-color: #83a598;
+  color: #13171f;
+  box-shadow: none;
+}
+
+#panel .panel-button#panelActivities .workspace-dot {
+  border-radius: 999px;
+  min-width: 0.5455em;
+  min-height: 0.5455em;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+#panel .panel-button#panelActivities:hover .workspace-dot {
+  background-color: #83a598;
+}
+
+#panel .panel-button#panelActivities:active .workspace-dot,
+#panel .panel-button#panelActivities:overview .workspace-dot,
+#panel .panel-button#panelActivities:checked .workspace-dot {
+  background-color: #13171f;
+}
+
+#panel:overview,
+#panel.unlock-screen,
+#panel.login-screen,
+#panel.lock-screen {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Seal Light Base-Theme Leaks (e.g. ZorinGrey-Light) */
+.calendar .calendar-month-label,
+.calendar .calendar-month-header .calendar-month-label,
+.calendar .calendar-month-header .calendar-month-label:hover,
+.calendar .calendar-month-header .calendar-month-label:focus,
+.calendar .calendar-month-header .calendar-month-label:active,
+.calendar .calendar-month-header .calendar-month-label:insensitive {
+  background-color: transparent !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.calendar .calendar-day,
+.calendar .calendar-day-base,
+.calendar .calendar-day-heading,
+.calendar .calendar-day-heading:hover,
+.calendar .calendar-day-heading:focus,
+.calendar .calendar-day-heading:active,
+.calendar .calendar-day-heading:insensitive {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.calendar .calendar-today,
+.calendar .calendar-today:selected {
+  background-color: #83a598 !important;
+  color: rgba(0, 0, 0, 0.87) !important;
+  font-weight: bold;
+}
+
+.calendar .calendar-today:hover,
+.calendar .calendar-today:selected:hover {
+  background-color: #97bfb0 !important;
+  color: rgba(0, 0, 0, 0.87) !important;
+}
+
+.overview-tile,
+.overview-tile StLabel,
+.overview-tile .overview-icon-with-label,
+.grid-search-result,
+.grid-search-result StLabel,
+.list-search-result,
+.list-search-result StLabel,
+.search-provider-icon,
+.search-provider-icon StLabel,
+.app-folder,
+.app-folder StLabel,
+.app-folder-dialog .overview-tile,
+.app-folder-dialog .grid-search-result {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-shadow: none !important;
+}
+
+/* App Switcher (Super+Tab / Alt+Tab) - kill ZorinGrey-Light white text-shadow halo */
+.switcher-list {
+  background-color: #181c24;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.switcher-list .item-box {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-shadow: none !important;
+  background-color: transparent;
+  border-radius: 12px;
+}
+
+.switcher-list .item-box StLabel {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-shadow: none !important;
+}
+
+.switcher-list .item-box:hover,
+.switcher-list .item-box:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF !important;
+  text-shadow: none !important;
+}
+
+.switcher-list .item-box:selected,
+.switcher-list .item-box:selected:hover {
+  background-color: #83a598 !important;
+  color: #13171f !important;
+  text-shadow: none !important;
+}
+
+.switcher-list .item-box:selected StLabel {
+  color: #13171f !important;
+  text-shadow: none !important;
+}
+
+.icon-button.flat,
+.button.flat,
+.flat.screenshot-ui-show-pointer-button,
+.message .message-header .flat.message-expand-button,
+.message .message-header .flat.message-close-button {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.icon-button.flat:hover,
+.button.flat:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.workspace-animation {
+  background-color: #13171f;
+}
+
+/* Clean floating breathing gap between top bar and popovers (Calendar, Quick Settings, Menus) */
+.popup-menu-boxpointer {
+  -arrow-rise: 8px;
+}
+
+.popup-menu .popup-menu-content {
+  margin-top: 4px;
+}
+
+/* Zorin Tiling Shell / Window Tiling Widgets (Snap Assistant & Layout Switcher) */
+.snap-assistant {
+  background-color: #181c24 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.snap-assist-tile,
+.snap-assist-tile.dark,
+.window-menu-layout .snap-assist-tile,
+.window-menu-layout .snap-assist-tile.dark,
+.layout-icon .snap-assist-tile,
+.layout-icon .snap-assist-tile.dark {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.snap-assist-tile:hover,
+.snap-assist-tile.dark:hover,
+.window-menu-layout .snap-assist-tile:hover,
+.window-menu-layout .snap-assist-tile.dark:hover {
+  background-color: rgba(131, 165, 152, 0.45) !important;
+  border-color: #83a598 !important;
+}
+
+.layout-icon .snap-assist-tile.important,
+.layout-icon .snap-assist-tile.dark.important {
+  background-color: rgba(131, 165, 152, 0.55) !important;
+  border-color: #83a598 !important;
+}
+
+.layout-button {
+  background-color: #1f242f !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.layout-button .snap-assist-tile,
+.layout-button .snap-assist-tile.dark {
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.layout-button:hover,
+.layout-button:checked {
+  background-color: rgba(131, 165, 152, 0.18) !important;
+  border-color: #83a598 !important;
+}
+
+.layout-button:hover .snap-assist-tile,
+.layout-button:hover .snap-assist-tile.dark,
+.layout-button:checked .snap-assist-tile,
+.layout-button:checked .snap-assist-tile.dark {
+  background-color: rgba(131, 165, 152, 0.4) !important;
+  border-color: #83a598 !important;
+}
+
+.monitor-layouts-title,
+.editor-dialog .editor-dialog-title {
+  color: #FFFFFF !important;
+}
+
+.editor-dialog {
+  background-color: #181c24 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.editor-dialog .kbd {
+  background-color: #13171f !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.popup-window-preview-container {
+  background-color: rgba(24, 28, 36, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-tile-preview,
+.selection-tile-preview,
+.tile-preview {
+  background-color: rgba(131, 165, 152, 0.22) !important;
+  border: 2px solid #83a598 !important;
+}
