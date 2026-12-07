@@ -19,6 +19,8 @@ git clone https://github.com/Acourd/Cayzen.git
 cd Cayzen
 chmod +x install.sh
 ./install.sh --apply
+# Include -l / --libadwaita to also theme GTK 4 / Libadwaita apps in ~/.config/gtk-4.0:
+./install.sh -l --apply
 ```
 
 ### Installer Options
@@ -26,12 +28,12 @@ chmod +x install.sh
 | Option | Description |
 | --- | --- |
 | `--apply` | Applies the GTK theme, dark color scheme, and GNOME Shell theme immediately (requires the **User Themes** extension). |
+| `-l`, `--libadwaita` | Opt-in: links GTK 4 / Libadwaita into `~/.config/gtk-4.0` (safely backs up any existing files or symlinks first). |
 | `--panel floating` | *(Default)* Keeps Cayzen's signature floating rounded top bar. |
 | `--panel standard` | Uses a standard full-width GNOME top bar (useful if you don't use *Hide Top Bar*). |
 | `--flatpak` | Grants Flatpak apps read-only access to `~/.config/gtk-4.0` and `~/.themes`. |
-| `--no-libadwaita` | Skips linking `~/.config/gtk-4.0` (installs only `~/.themes/Cayzen`). |
 | `--system` | Installs system-wide to `/usr/share/themes/Cayzen` (run with `sudo`). |
-| `--uninstall` | Removes Cayzen and restores your previous `~/.config/gtk-4.0` backup if one exists. |
+| `-r`, `--uninstall` | Removes Cayzen and restores `~/.config/gtk-4.0` only if it was linked by Cayzen (never touches other themes). |
 
 ## Building from SCSS Sources
 

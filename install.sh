@@ -8,7 +8,7 @@ THEME_NAME="Cayzen"
 DEST_DIR="${HOME}/.themes"
 GTK4_CONFIG_DIR="${HOME}/.config/gtk-4.0"
 PANEL_STYLE="floating"
-INSTALL_LIBADWAITA=true
+INSTALL_LIBADWAITA=false
 APPLY_THEME=false
 SETUP_FLATPAK=false
 UNINSTALL=false
@@ -25,15 +25,18 @@ Options:
   --system            Install system-wide into /usr/share/themes/Cayzen (requires sudo)
   --panel STYLE       Top bar style: "floating" (default, signature Cayzen bar)
                       or "standard" (full-width GNOME top bar)
-  --no-libadwaita     Skip installing GTK 4 / Libadwaita override in ~/.config/gtk-4.0
-  --flatpak           Allow Flatpak apps to use Cayzen (read-only xdg-config/gtk-4.0)
+  -l, --libadwaita    Link GTK 4 / Libadwaita theme into ~/.config/gtk-4.0
+                      (opt-in; safely backs up existing files or symlinks first)
+  --no-libadwaita     Skip ~/.config/gtk-4.0 (default behavior, kept for compatibility)
+  --flatpak           Allow Flatpak apps to use Cayzen (read-only theme access)
   --apply             Apply GTK + GNOME Shell theme immediately via gsettings
-  --uninstall         Remove installed Cayzen theme and restore ~/.config/gtk-4.0 backup
+  -r, --uninstall     Remove Cayzen and restore ~/.config/gtk-4.0 only if linked by Cayzen
   -h, --help          Show this help message
 
 Examples:
   ./install.sh --apply
-  ./install.sh --panel standard --flatpak --apply
+  ./install.sh -l --apply
+  ./install.sh -l --panel standard --flatpak --apply
   ./install.sh --uninstall
 EOF
 }
@@ -58,6 +61,10 @@ while [[ $# -gt 0 ]]; do
       PANEL_STYLE="$2"
       shift 2
       ;;
+    -l|--libadwaita)
+      INSTALL_LIBADWAITA=true
+      shift
+      ;;
     --no-libadwaita)
       INSTALL_LIBADWAITA=false
       shift
@@ -70,7 +77,7 @@ while [[ $# -gt 0 ]]; do
       APPLY_THEME=true
       shift
       ;;
-    --uninstall)
+    -r|--remove|-u|--uninstall)
       UNINSTALL=true
       shift
       ;;
@@ -104,6 +111,14 @@ detect_gtk4_minor() {
   fi
 }
 
+is_cayzen_gtk4_link() {
+  local path="$1"
+  [[ -L "${path}" ]] || return 1
+  local target=""
+  target="$(readlink "${path}" 2>/dev/null || true)"
+  [[ "${target}" == "${TARGET_THEME_DIR}/gtk-4.0/"* ]]
+}
+
 do_uninstall() {
   echo "Uninstalling ${THEME_NAME}..."
   if [[ -d "${TARGET_THEME_DIR}" ]]; then
@@ -114,20 +129,26 @@ do_uninstall() {
   fi
 
   if [[ -d "${GTK4_CONFIG_DIR}" ]]; then
+    local removed_any=false
     for item in gtk.css gtk-dark.css assets; do
-      if [[ -e "${GTK4_CONFIG_DIR}/${item}" || -L "${GTK4_CONFIG_DIR}/${item}" ]]; then
-        rm -rf "${GTK4_CONFIG_DIR}/${item}"
+      if is_cayzen_gtk4_link "${GTK4_CONFIG_DIR}/${item}"; then
+        rm -f "${GTK4_CONFIG_DIR}/${item}"
+        removed_any=true
       fi
     done
 
-    local latest_backup=""
-    latest_backup="$(ls -1dt "${GTK4_CONFIG_DIR}"/.cayzen-backup-* 2>/dev/null | head -n1 || true)"
-    if [[ -n "${latest_backup}" && -d "${latest_backup}" ]]; then
-      cp -a "${latest_backup}/." "${GTK4_CONFIG_DIR}/"
-      rm -rf "${latest_backup}"
-      echo "  Restored previous ~/.config/gtk-4.0 from backup"
+    if [[ "${removed_any}" == true ]]; then
+      local latest_backup=""
+      latest_backup="$(ls -1dt "${GTK4_CONFIG_DIR}"/.cayzen-backup-* 2>/dev/null | head -n1 || true)"
+      if [[ -n "${latest_backup}" && -d "${latest_backup}" ]]; then
+        cp -a "${latest_backup}/." "${GTK4_CONFIG_DIR}/"
+        rm -rf "${latest_backup}"
+        echo "  Restored previous ~/.config/gtk-4.0 from backup"
+      else
+        echo "  Removed Cayzen links from ${GTK4_CONFIG_DIR}"
+      fi
     else
-      echo "  Cleaned Cayzen files from ${GTK4_CONFIG_DIR}"
+      echo "  Left ${GTK4_CONFIG_DIR} untouched (not linked to ${THEME_NAME})"
     fi
   fi
 
@@ -179,7 +200,7 @@ fi
 if [[ -f "${TARGET_THEME_DIR}/gnome-shell/gnome-shell-${SHELL_TARGET_VER}.css" ]]; then
   cp "${TARGET_THEME_DIR}/gnome-shell/gnome-shell-${SHELL_TARGET_VER}.css" \
      "${TARGET_THEME_DIR}/gnome-shell/gnome-shell.css"
-  echo "  Shell target:  GNOME ${SHELL_TARGET_VER}${SHELL_TARGET_VER:+ (native SCSS build)}"
+  echo "  Shell target:  GNOME ${SHELL_TARGET_VER} (native SCSS build)"
 fi
 
 # Apply standard (full-width) top bar if requested
@@ -225,33 +246,42 @@ if [[ "${USE_LIBADWAITA_VARS}" == true && -f "${TARGET_THEME_DIR}/gtk-4.0/libadw
   cat "${TARGET_THEME_DIR}/gtk-4.0/libadwaita-1.6-vars.css" >> "${TARGET_THEME_DIR}/gtk-4.0/gtk-dark.css"
 fi
 
-# Install GTK 4 / Libadwaita override in ~/.config/gtk-4.0
+# Opt-in GTK 4 / Libadwaita override in ~/.config/gtk-4.0 (-l / --libadwaita)
 if [[ "${INSTALL_LIBADWAITA}" == true ]]; then
   mkdir -p "${GTK4_CONFIG_DIR}"
   BACKUP_DIR="${GTK4_CONFIG_DIR}/.cayzen-backup-$(date +%Y%m%d%H%M%S)"
   NEED_BACKUP=false
+
   for item in gtk.css gtk-dark.css assets; do
-    if [[ -e "${GTK4_CONFIG_DIR}/${item}" && ! -L "${GTK4_CONFIG_DIR}/${item}" ]]; then
-      NEED_BACKUP=true
+    if [[ -e "${GTK4_CONFIG_DIR}/${item}" || -L "${GTK4_CONFIG_DIR}/${item}" ]]; then
+      if ! is_cayzen_gtk4_link "${GTK4_CONFIG_DIR}/${item}"; then
+        NEED_BACKUP=true
+      fi
     fi
   done
 
   if [[ "${NEED_BACKUP}" == true ]]; then
     mkdir -p "${BACKUP_DIR}"
     for item in gtk.css gtk-dark.css assets; do
-      if [[ -e "${GTK4_CONFIG_DIR}/${item}" ]]; then
-        mv "${GTK4_CONFIG_DIR}/${item}" "${BACKUP_DIR}/"
+      if [[ -e "${GTK4_CONFIG_DIR}/${item}" || -L "${GTK4_CONFIG_DIR}/${item}" ]]; then
+        if ! is_cayzen_gtk4_link "${GTK4_CONFIG_DIR}/${item}"; then
+          mv "${GTK4_CONFIG_DIR}/${item}" "${BACKUP_DIR}/"
+        else
+          rm -f "${GTK4_CONFIG_DIR}/${item}"
+        fi
       fi
     done
-    echo "  Backed up existing ~/.config/gtk-4.0 files to ${BACKUP_DIR}"
+    echo "  Backed up existing ~/.config/gtk-4.0 items to ${BACKUP_DIR}"
   else
-    rm -rf "${GTK4_CONFIG_DIR}/gtk.css" "${GTK4_CONFIG_DIR}/gtk-dark.css" "${GTK4_CONFIG_DIR}/assets"
+    rm -f "${GTK4_CONFIG_DIR}/gtk.css" "${GTK4_CONFIG_DIR}/gtk-dark.css" "${GTK4_CONFIG_DIR}/assets"
   fi
 
   ln -s "${TARGET_THEME_DIR}/gtk-4.0/gtk.css" "${GTK4_CONFIG_DIR}/gtk.css"
   ln -s "${TARGET_THEME_DIR}/gtk-4.0/gtk-dark.css" "${GTK4_CONFIG_DIR}/gtk-dark.css"
   ln -s "${TARGET_THEME_DIR}/gtk-4.0/assets" "${GTK4_CONFIG_DIR}/assets"
   echo "  Linked GTK 4 / Libadwaita theme in ${GTK4_CONFIG_DIR}"
+else
+  echo "  GTK 4 / Libadwaita: skipped (existing ~/.config/gtk-4.0 untouched; pass -l / --libadwaita to link)"
 fi
 
 # Optional Flatpak read-only override
@@ -285,5 +315,5 @@ fi
 echo ""
 echo "Cayzen installed successfully!"
 if [[ "${APPLY_THEME}" == false ]]; then
-  echo "Tip: Run './install.sh --apply' or select '${THEME_NAME}' in GNOME Tweaks."
+  echo "Tip: Run './install.sh --apply' (add '-l' for Libadwaita/GTK 4 apps) or select '${THEME_NAME}' in GNOME Tweaks."
 fi
